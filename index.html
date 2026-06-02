@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>AI+内容 · 中国赛道图谱</title>
+<style>
+:root{--bg:#f7f8fa;--panel:#fff;--card:#fff;--border:#e5e7ec;--text:#1a1a2e;--text2:#5c5c6e;--text3:#9494a4;--gold:#b8860b;--gold-bg:rgba(184,134,11,.06);--blue:#3b6fb6;--blue-bg:rgba(59,111,182,.06);--green:#2d8a56;--green-bg:rgba(45,138,86,.06);--radius:14px;--shadow:0 2px 12px rgba(0,0,0,.05);--shadow-hover:0 10px 35px rgba(0,0,0,.09)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:52px}
+nav .logo{font-weight:800;font-size:.9rem;color:var(--gold);letter-spacing:-.5px}
+nav .stats{font-size:.7rem;color:var(--text3)}
+nav .stats b{color:var(--gold)}
+.hero{padding:6rem 2rem 2rem;text-align:center;background:linear-gradient(180deg,#fff 0%,#f7f8fa 100%);border-bottom:1px solid var(--border)}
+.hero h1{font-size:clamp(1.8rem,4vw,3rem);font-weight:900;letter-spacing:-2px;margin-bottom:.3rem}
+.hero .gold{color:var(--gold)}
+.hero .sub{color:var(--text2);font-size:.9rem}
+.hero .meta{margin-top:.8rem;font-size:.7rem;color:var(--text3)}
+.hero .legend{display:flex;gap:1.2rem;justify-content:center;font-size:.68rem;color:var(--text3);margin-top:.4rem}
+.toc{position:sticky;top:52px;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:.5rem 2rem;display:flex;gap:.3rem;flex-wrap:wrap;justify-content:center;overflow-x:auto}
+.toc a{padding:.3rem .7rem;border-radius:999px;font-size:.7rem;color:var(--text2);text-decoration:none;white-space:nowrap;transition:all .2s;border:1px solid transparent}
+.toc a:hover{color:var(--gold);border-color:var(--gold-bg);background:var(--gold-bg)}
+.toc .sep{width:1px;background:var(--border);margin:0 .3rem}
+.wrap{max-width:1400px;margin:0 auto;padding:0 2rem 3rem}
+.layer-header{display:flex;align-items:center;gap:.8rem;padding:1.5rem 0 .6rem;margin-bottom:1rem;border-bottom:3px solid var(--border)}
+.layer-badge{padding:.3rem .7rem;border-radius:6px;font-weight:800;font-size:.75rem;color:#fff}
+.layer-header h2{font-size:1.2rem;font-weight:800;letter-spacing:-.5px}
+.layer-desc{font-size:.78rem;color:var(--text2);margin-left:auto;text-align:right;line-height:1.4}
+.sub-track{margin-bottom:1.8rem}
+.sub-name{font-size:.78rem;font-weight:700;color:var(--text2);padding:.4rem 0 .6rem;display:flex;align-items:center;gap:.4rem;border-bottom:1px dashed var(--border);margin-bottom:.8rem}
+.sub-name .dot{width:8px;height:8px;border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:.8rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;cursor:pointer;transition:all .3s cubic-bezier(.4,0,.2,1);position:relative;box-shadow:var(--shadow)}
+.card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--shadow-hover)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.4rem}
+.card-name{font-size:1rem;font-weight:800;letter-spacing:-.5px}
+.card-en{font-size:.66rem;color:var(--text3)}
+.card-tagline{font-size:.74rem;color:var(--text2);margin-bottom:.6rem;line-height:1.45}
+.card-footer{display:flex;justify-content:space-between;align-items:center;font-size:.64rem;color:var(--text3)}
+.card-stage{padding:.15rem .4rem;border-radius:4px;font-size:.6rem;background:var(--gold-bg);color:var(--gold);font-weight:600}
+.card-url{font-size:.6rem;display:flex;align-items:center;gap:.2rem}
+.url-ok{color:var(--green)}.url-bad{color:#c0392b}
+.L1 .layer-badge{background:var(--blue)}.L1 .layer-header{border-bottom-color:var(--blue)}.L1 .sub-name .dot{background:var(--blue)}
+.L2 .layer-badge{background:var(--green)}.L2 .layer-header{border-bottom-color:var(--green)}.L2 .sub-name .dot{background:var(--green)}
+.modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.active{opacity:1;pointer-events:all}
+.modal{background:#fff;border:1px solid var(--border);border-radius:var(--radius);width:92vw;max-width:680px;max-height:85vh;overflow-y:auto;position:relative;padding:2.5rem;box-shadow:0 30px 80px rgba(0,0,0,.15);transform:translateY(20px) scale(.98);transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.modal-overlay.active .modal{transform:translateY(0) scale(1)}
+.modal-close{position:sticky;top:.5rem;float:right;z-index:10;width:32px;height:32px;border-radius:50%;background:var(--bg);border:1px solid var(--border);color:var(--text2);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.modal-close:hover{background:var(--border);color:var(--text)}
+.modal h2{font-size:1.3rem;font-weight:800;margin-bottom:.15rem}
+.modal .en{color:var(--text2);font-size:.8rem;margin-bottom:1rem}
+.modal-section{margin-bottom:1.3rem}
+.modal-section h3{font-size:.64rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:.4rem;border-bottom:1px solid var(--border);padding-bottom:.3rem}
+.modal-section p,.modal-section li{font-size:.8rem;color:var(--text2);line-height:1.65}
+.modal-section ul{list-style:none;padding:0}
+.modal-section li::before{content:'▸ ';color:var(--gold)}
+.modal-links{display:flex;flex-wrap:wrap;gap:.35rem}
+.modal-links a{padding:.3rem .65rem;border-radius:6px;border:1px solid var(--border);color:var(--blue);text-decoration:none;font-size:.74rem;transition:all .2s;background:var(--blue-bg)}
+.modal-links a:hover{background:rgba(59,111,182,.2)}
+.modal-links a.bad{color:#c0392b;background:rgba(192,57,43,.06);border-color:rgba(192,57,43,.2)}
+footer{text-align:center;padding:3rem 2rem;color:var(--text3);font-size:.7rem;border-top:1px solid var(--border);background:#fff}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.reveal{animation:fadeUp .5s ease forwards;opacity:0}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.layer-desc{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="logo">AI + CONTENT · 中国赛道图谱</div><div class="stats"><b id="totalCount">0</b> 个项目 · 基础模型 & 应用产品 双维度 · 数据来源含观猹</div></nav>
+<section class="hero">
+  <h1>AI + <span class="gold">内容</span> · 中国创业生态</h1>
+  <p class="sub">技术栈位置（基础模型 / 应用产品）× 内容模态（视频·图像·语言·3D·音乐·数字人·搜索·教育·电商）双维度</p>
+  <p class="meta">数据来源：量子位 · 晚点LatePost · 36氪 · <b>观猹 watcha.cn</b> · 公开报道 ｜ URL 可访问性已验证</p>
+  <div class="legend"><span>🟢 已验证可访问</span><span>🔴 暂不可达</span></div>
+</section>
+<div class="toc" id="toc"></div>
+<div class="wrap" id="main"></div>
+<div class="modal-overlay" id="overlay"><div class="modal" id="modalBody"></div></div>
+<footer><p>项目信息来自公开报道 · 持续更新中</p><p style="margin-top:.3rem">🦐 虾哥 AI Assistant · 2026年6月</p></footer>
+<script>
+// ═══════════════════════════════════
+// DATA: 2 Layers × sub-tracks
+// ═══════════════════════════════════
+const layers=[{id:'L1',cls:'L1',badge:'层一',name:'基础模型与开源',en:'Foundation Models & Open-Source',desc:'自研大模型是核心竞争力<br>壁垒在技术、算力、人才密度',tracks:[
+{name:'通用语言大模型',dot:'#3b6fb6',items:[
+{n:"智谱AI",en:"Zhipu AI / GLM",t:"清华系，国内大模型「六小虎」之首——GLM系列+ChatGLM开源生态",f:"唐杰（清华教授/首席科学家）· 张鹏（CEO）",y:"2019",s:"B+轮·数十亿元",inv:"启明创投、腾讯、阿里、高瓴、红杉等",d:"国内最早做预训练大模型的团队之一。GLM架构在国际上独树一帜。旗下ChatGLM对话、CogVideo视频、CodeGeeX代码、CogView图像等多条产品线。",url:"open.bigmodel.cn",ok:!0,lk:[{t:"官网",u:"https://open.bigmodel.cn",ok:!0}]},
+{n:"月之暗面 / Kimi",en:"Moonshot AI / Kimi",t:"国内最出圈的AI产品——自研Moonshot大模型+200万字长上下文",f:"杨植麟（CEO，清华/CMU，Transformer-XL一作）",y:"2023",s:"A+轮·超10亿美元",inv:"阿里、红杉中国、美团、小红书等",d:"2024年最出圈的AI公司。以200万字超长上下文为核心差异。自研Moonshot基座模型，同时推C端产品Kimi Chat。杨植麟是AI学术界转型创业的标杆。",url:"kimi.moonshot.cn",ok:!0,lk:[{t:"Kimi",u:"https://kimi.moonshot.cn",ok:!0}]},
+{n:"MiniMax",en:"MiniMax",t:"国内大模型「六小虎」之一，自研大模型+星野C端双驱动",f:"闫俊杰（CEO，前商汤）",y:"2021",s:"A+轮·2.5亿美元+",inv:"高瓴、腾讯、云启、米哈游等",d:"自研MiniMax大模型，同时孵化星野。技术+产品双轮驱动是六小虎中产品化节奏最快的之一。",url:"minimax.io",ok:!0,lk:[{t:"MiniMax",u:"https://minimax.io",ok:!0}]},
+{n:"阶跃星辰",en:"Stepfun",t:"国内大模型「六小虎」之一，偏应用层——自研大模型+冒泡鸭C端",f:"姜大昕（CEO，前微软亚研）",y:"2023",s:"A轮·数亿美元",inv:"启明创投、五源资本、高瓴等",d:"Stepfun自研大模型，同时推冒泡鸭。定位偏应用，产品化节奏快。",url:"stepfun.com",ok:!0,lk:[{t:"阶跃星辰",u:"https://stepfun.com",ok:!0}]},
+]},
+{name:'视频生成模型',dot:'#d97706',items:[
+{n:"生数科技 / Vidu",en:"Shengshu Technology / Vidu",t:"清华系，国内首个对标Sora的自研视频生成大模型",f:"唐嘉遇（CEO，清华背景）",y:"2023",s:"A轮·数亿元",inv:"红杉中国、高瓴、五源、BV百度风投",d:"2024年4月发布Vidu，核心技术源自清华朱军教授团队U-ViT架构。支持16秒1080P视频。观猹评分6.0。",url:"shengshu.ai",ok:!1,lk:[{t:"官网",u:"https://www.shengshu.ai",ok:!1}]},
+{n:"爱诗科技 / Pixverse",en:"Aishi Technology / Pixverse",t:"自研视频生成模型+全球化产品——王长虎（前字节AI Lab负责人）创业",f:"王长虎（前字节跳动AI Lab负责人）",y:"2023",s:"A轮·数千万美元",inv:"真格基金、线性资本、红杉中国",d:"自研视频生成模型+Pixverse全球化产品。海外ProductHunt多次登顶。另有C端产品「拍我AI」。",url:"pixverse.ai",ok:!0,lk:[{t:"Pixverse",u:"https://pixverse.ai",ok:!0}]},
+{n:"快手可灵 / Kling",en:"Kuaishou / Kling",t:"快手自研视频生成大模型，国内最早公测的文生视频产品",f:"快手AI团队（盖坤/于冰等）",y:"2024",s:"大厂产品（快手·HK1024）",inv:"母公司快手科技",d:"2024年6月发布，支持最长2分钟视频生成。类Sora的DiT架构，动态效果和物理一致性突出。已对创作者开放API。",url:"kling.kuaishou.com",ok:!0,lk:[{t:"可灵",u:"https://kling.kuaishou.com",ok:!0}]},
+]},
+{name:'3D生成模型',dot:'#7c3aed',items:[
+{n:"元象 XVERSE",en:"XVERSE",t:"自研3D生成大模型+语言大模型双线——姚星（前腾讯AI Lab负责人）创立",f:"姚星（CEO，前腾讯AI Lab负责人）",y:"2021",s:"A轮·数亿美元",inv:"红杉中国、高瓴、五源",d:"国内少数同时做语言大模型和3D生成大模型的公司。3D方向面向游戏、影视、元宇宙场景。",url:"xverse.world",ok:!1,lk:[{t:"官网",u:"https://www.xverse.world",ok:!1}]},
+{n:"Meshy AI",en:"Meshy AI",t:"全球领先的自研AI 3D生成模型——文字/图片→可直接用于引擎的3D模型",f:"胡渊鸣（CEO，清华/NYU，太极图形作者）",y:"2022",s:"种子轮",inv:"红杉中国、线性资本",d:"全球独立游戏开发者和3D设计师社区影响力极大的AI 3D工具。自研模型，支持text-to-3D和image-to-3D。",url:"meshy.ai",ok:!0,lk:[{t:"Meshy",u:"https://www.meshy.ai",ok:!0}]},
+]},
+{name:'图像生成模型',dot:'#e07070',items:[
+{n:"通义万相",en:"Alibaba / Tongyi Wanxiang",t:"阿里云自研图像生成大模型，B端API已规模化商用",f:"阿里云通义团队",y:"2023",s:"大厂产品（阿里云）",inv:"母公司阿里巴巴",d:"基于通义大模型的图像生成能力。文生图、图生图、风格迁移。与通义千问打通。",url:"tongyi.aliyun.com/wanxiang",ok:!0,lk:[{t:"通义万相",u:"https://tongyi.aliyun.com/wanxiang",ok:!0}]},
+]},
+{name:'模型社区与开源平台',dot:'#2d8a56',items:[
+{n:"LiblibAI",en:"LiblibAI",t:"国内最大的AI图像模型社区与在线创作平台——中国版Civitai",f:"张友豪（CEO）",y:"2022",s:"种子轮/天使轮",inv:"创新工场、蓝驰创投等",d:"不训练基座模型，但作为模型分发和社区平台是AI图像生态核心枢纽。海量SD模型、LoRA和在线生图服务。",url:"liblib.ai",ok:!0,lk:[{t:"LiblibAI",u:"https://www.liblib.ai",ok:!0}]},
+{n:"智谱 CodeGeeX",en:"Zhipu / CodeGeeX",t:"清华系开源AI代码大模型——国内GitHub Star最高的AI代码项目",f:"唐杰/张鹏（智谱AI团队）",y:"2022",s:"开源项目（智谱AI生态）",inv:"智谱AI母公司投资方",d:"基于GLM技术底座的开源代码大模型。支持代码生成、翻译、注释和debug。开源社区活跃。",url:"github.com/THUDM/CodeGeeX",ok:!0,lk:[{t:"GitHub",u:"https://github.com/THUDM/CodeGeeX",ok:!0}]},
+]},
+]},{id:'L2',cls:'L2',badge:'层二',name:'应用产品',en:'Applications & Products',desc:'用AI做产品，壁垒在场景、体验、分发<br>部分公司使用自研模型，部分使用第三方API',tracks:[
+{name:'AI搜索与信息获取',dot:'#2d8a56',items:[
+{n:"秘塔AI搜索",en:"MetaSo / Mita AI Search",t:"国内最早的AI深度搜索引擎——无广告、无追踪、学术口碑极好",f:"闵可锐（CEO，前百度/字节）",y:"2018",s:"A轮",inv:"百度、真格基金、创新工场",d:"国内AI搜索先驱。无广告、无追踪、AI深度整合。2024年网页版推出后在学术和专业用户中爆发。同时有秘塔写作猫。",url:"meta.so",ok:!1,lk:[{t:"秘塔",u:"https://meta.so",ok:!1}]},
+{n:"Monica.im",en:"Monica.im / Butterfly Effect",t:"全球化AI助手——搜索+阅读+写作一体，海外用户占多数",f:"肖弘（CEO，前字节跳动）",y:"2021",s:"A轮",inv:"红杉中国、创新工场等",d:"从浏览器AI插件起步，发展为集搜索、阅读、写作于一体的AI助手。全球化产品——海外用户占比高。",url:"monica.im",ok:!0,lk:[{t:"Monica",u:"https://monica.im",ok:!0}]},
+{n:"天工AI",en:"Kunlun Tech / Tiangong AI",t:"昆仑万维旗下AI搜索产品，国内大模型应用探索先锋",f:"周亚辉（昆仑万维创始人/CEO）",y:"2023",s:"大厂产品（昆仑万维·SZ300418）",inv:"母公司昆仑万维",d:"昆仑万维在大模型浪潮的核心布局。AI搜索是国内最早整合大模型的引擎。另有天工AI音乐、AI写作等矩阵。",url:"tiangong.cn",ok:!0,lk:[{t:"天工AI",u:"https://tiangong.cn",ok:!0}]},
+]},
+{name:'AI角色与虚拟陪伴',dot:'#d97706',items:[
+{n:"星野 Starfield",en:"MiniMax / Starfield",t:"MiniMax旗下AI角色平台——自定义世界观+高粘性用户群",f:"闫俊杰（MiniMax CEO）",y:"2024",s:"依托MiniMax（A+轮·2.5亿美元+）",inv:"高瓴、腾讯、云启、米哈游等",d:"用户可自定义AI角色性格和世界观。日活增长迅猛，用户粘性极高。使用MiniMax自研模型。",url:"minimax.io",ok:!0,lk:[{t:"MiniMax",u:"https://minimax.io",ok:!0}]},
+{n:"字节猫箱",en:"ByteDance / Maoxiang",t:"字节AI角色聊天——依托豆包大模型，与抖音生态打通",f:"字节跳动AI团队",y:"2024",s:"大厂产品（字节跳动）",inv:"母公司字节跳动",d:"支持自定义角色和剧情互动。使用字节自研豆包大模型。与抖音账号体系打通。",url:"doubao.com",ok:!0,lk:[{t:"豆包",u:"https://www.doubao.com",ok:!0}]},
+{n:"冒泡鸭",en:"Stepfun / Bubble Duck",t:"阶跃星辰旗下AI角色产品，主打轻松有趣的聊天体验",f:"姜大昕（阶跃星辰CEO）",y:"2024",s:"依托阶跃星辰（A轮·数亿美元）",inv:"启明创投、五源、高瓴等",d:"使用阶跃星辰自研Stepfun大模型。比星野更轻松——主打「交个AI朋友」的日常陪伴。",url:"stepfun.com",ok:!0,lk:[{t:"阶跃星辰",u:"https://stepfun.com",ok:!0}]},
+{n:"彩云小梦",en:"Caiyun Xiaomeng",t:"国内最早探索AI角色互动和互动故事的产品——深耕十年",f:"袁行远（彩云科技创始人）",y:"2014",s:"B轮",inv:"创新工场、启明创投等",d:"国内AI角色互动的先驱——在ChatGPT诞生之前就已在探索AI故事和角色对话。积累了深厚的互动数据和忠实用户群。",url:"caiyunai.com",ok:!0,lk:[{t:"彩云科技",u:"https://caiyunai.com",ok:!0}]},
+{n:"敲敲",en:"QiaoQiao",t:"人类与AI Agent共生的社交网络——观猹评分7.8",f:"游心雕龙团队",y:"2024",s:"早期",inv:"未公开",d:"AI与人类在同一社交网络中互动的新型社交产品。每个AI Agent都有独特的性格和记忆。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/qiao-qiao",ok:!0}]},
+{n:"Alice",en:"Alice AI",t:"越协作越着迷的AI搭子——观猹评分8.2/60猹评",f:"洛小山团队",y:"2024",s:"早期",inv:"未公开",d:"主打「AI搭子」概念——不是简单的聊天机器人，而是能记住上下文、帮忙干活的AI伙伴。观猹评分极高。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/alice",ok:!0}]},
+]},
+{name:'AI数字人与虚拟形象',dot:'#e07070',items:[
+{n:"硅基智能",en:"Guiji Intelligence",t:"国内头部AI数字人——直播带货和企业服务规模化落地",f:"司马华鹏（CEO/创始人）",y:"2017",s:"B+轮·数亿元",inv:"腾讯、红杉中国、真格基金",d:"AI数字人直播大规模用于淘宝/抖音电商，服务数万商家。同时布局AI数字人交互屏、AI教育。国内数字人商业化最成功。",url:"guiji.ai",ok:!1,lk:[{t:"官网",u:"https://www.guiji.ai",ok:!1}]},
+{n:"HeyGen",en:"HeyGen",t:"全球领先的AI数字人视频——华人团队创立（总部LA），ARR高速增长",f:"Joshua Xu / 徐卓（CEO，前Snap）",y:"2020",s:"A轮·数千万美元",inv:"Benchmark、红杉中国等",d:"用户录制一段视频即可生成多语言数字人播报。估值超5亿美元。虽是海外公司，但华人团队创立，国内有大量用户。",url:"heygen.com",ok:!0,lk:[{t:"HeyGen",u:"https://www.heygen.com",ok:!0}]},
+{n:"商汤如影",en:"SenseTime / SenseRuying",t:"商汤AI数字人——2D/3D生成+实时驱动，CV技术积累深厚",f:"商汤科技（汤晓鸥教授创立）",y:"2022",s:"大厂产品（商汤·HK0020）",inv:"母公司商汤科技",d:"依托商汤在CV领域十余年积累。2D/3D数字人生成、驱动和实时交互。主要用于直播、虚拟主播、企业服务。",url:"sensetime.com",ok:!0,lk:[{t:"商汤",u:"https://www.sensetime.com",ok:!0}]},
+{n:"影眸科技 / Rodin",en:"Deemos Technology / Rodin",t:"上科大孵化，超写实AI 3D数字人重建——面向影视、游戏、虚拟偶像",f:"上科大VLlab团队",y:"2018",s:"A轮",inv:"腾讯等",d:"核心技术来自上海科技大学视觉与学习实验室。产品Rodin支持AI 3D模型生成和数字人重建。",url:"hyperhuman.deemos.com",ok:!0,lk:[{t:"Rodin",u:"https://hyperhuman.deemos.com",ok:!0}]},
+]},
+{name:'AI视频创作工具',dot:'#7c3aed',items:[
+{n:"字节即梦",en:"ByteDance / Jimeng",t:"字节AI视频生成——文生视频+图生视频+剪映/CapCut生态，观猹评分8.6/140猹评",f:"字节跳动AI团队",y:"2024",s:"大厂产品（字节跳动）",inv:"母公司字节跳动",d:"使用字节自研豆包大模型。与剪映/CapCut打通——生成→编辑→发布全闭环。观猹评分8.6，视频创作赛道评分最高的大厂产品。",url:"jimeng.jianying.com",ok:!0,lk:[{t:"即梦",u:"https://jimeng.jianying.com",ok:!0}]},
+{n:"右脑科技 MewxAI",en:"MewxAI",t:"AI视频创作工具——面向设计师和创作者的「AI+人」协作模式",f:"团队来自北大/清华/AI公司",y:"2022",s:"天使轮",inv:"奇绩创坛等",d:"产品定位在专业创作者与AI工具之间的协作——不是「AI替代人」，而是AI辅助创意流程。",url:"mewx.ai",ok:!0,lk:[{t:"MewxAI",u:"https://mewx.ai",ok:!0}]},
+{n:"OiiOii",en:"OiiOii",t:"AI动画创作Agent——天码形空出品，观猹评分8.6/145猹评",f:"天码形空团队",y:"2024",s:"早期",inv:"未公开",d:"AI动画创作Agent，用户在观猹上给出极高评价（8.6分/145猹评）。代表了AI动画从「工具」走向「Agent」的趋势。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/oiioii",ok:!0}]},
+{n:"Mulan AI",en:"Mulan AI",t:"AI制片厂——一站式视频创作，观猹评分8.0/53猹评",f:"旷野群星团队",y:"2024",s:"早期",inv:"未公开",d:"定位「你的AI制片厂」——一站式解决从脚本到成片的视频创作流程。观猹用户评分高。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/mulan-ai",ok:!0}]},
+{n:"Updream",en:"Bilibili / Updream",t:"B站官方出品的专业级AI视频创作助手",f:"哔哩哔哩团队",y:"2025",s:"大厂产品（哔哩哔哩·HK9626）",inv:"母公司哔哩哔哩",d:"B站官方AI视频创作工具，面向UP主和视频创作者。深度整合B站创作者生态——从AI辅助创作到一键发布。",url:"bilibili.com",ok:!0,lk:[{t:"B站",u:"https://www.bilibili.com",ok:!0}]},
+{n:"DreamFlow",en:"DreamFlow",t:"把任意地图截图一键生成电影感AI航拍视频",f:"DreamFlow团队",y:"2024",s:"早期",inv:"未公开",d:"极具创意的AI视频工具——上传地图截图即可生成航拍级视频。代表了AI视频在垂直场景的探索。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/dreamflow",ok:!0}]},
+]},
+{name:'AI图像与设计工具',dot:'#e07070',items:[
+{n:"Tanvas",en:"Tanvas",t:"AI设计始于直觉——图像+视频+音频全模态创作平台，观猹评分7.2",f:"子午云创团队",y:"2024",s:"早期",inv:"未公开",d:"全模态AI设计工具——覆盖图像、视频、音频创作。被用户评价「Design begins with intuition」。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/tanvas",ok:!0}]},
+{n:"小云雀",en:"ByteDance / Xiaoyunque",t:"字节一站式智能内容创作——视频+口播+海报+商品图，观猹评分6.0",f:"字节跳动AI团队",y:"2024",s:"大厂产品（字节跳动）",inv:"母公司字节跳动",d:"字节面向商家的AI内容工厂——一键生成视频、口播、海报、商品图等多种营销内容。主打电商场景。",url:"bytedance.com",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/xiao-yun-que",ok:!0}]},
+{n:"TapNow",en:"TapNow / Tamar AI",t:"广告、电影与创意叙事的AI视觉创作引擎——观猹评分7.9/55猹评",f:"Tamar AI团队",y:"2024",s:"早期",inv:"未公开",d:"定位广告和影视级视觉创作。观猹评分高（7.9），在商业视觉创作领域有清晰的产品市场匹配。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/tapnow",ok:!0}]},
+]},
+{name:'AI写作与代码助手',dot:'#3b6fb6',items:[
+{n:"秘塔写作猫",en:"Meta / Xiezuocat",t:"国内最早的AI写作工具——学术写作和公文写作领域市占率极高",f:"闵可锐（秘塔科技CEO）",y:"2019",s:"A轮（秘塔科技）",inv:"百度、真格基金、创新工场",d:"支持论文查重、AI降重、语法纠错、AI续写。在高校和学术圈积累深厚。与秘塔AI搜索为同一母公司。",url:"xiezuocat.com",ok:!0,lk:[{t:"写作猫",u:"https://xiezuocat.com",ok:!0}]},
+{n:"火山写作",en:"ByteDance / Volcano Writing",t:"字节AI写作——与飞书/豆包生态打通，C端+B端双模式",f:"字节跳动AI团队",y:"2023",s:"大厂产品（字节跳动）",inv:"母公司字节跳动",d:"内嵌于飞书和豆包生态。文章生成、改写润色、多语言翻译。使用字节自研豆包大模型。",url:"volcengine.com",ok:!0,lk:[{t:"火山引擎",u:"https://www.volcengine.com",ok:!0}]},
+{n:"通义灵码",en:"Alibaba / Tongyi Lingma",t:"阿里云AI代码助手——国内IDE插件装机量领先",f:"阿里云通义团队",y:"2023",s:"大厂产品（阿里云）",inv:"母公司阿里巴巴",d:"基于通义大模型的AI代码助手。支持代码生成、注释、debug和单元测试。已集成VS Code/JetBrains等主流IDE。",url:"tongyi.aliyun.com/lingma",ok:!0,lk:[{t:"灵码",u:"https://tongyi.aliyun.com/lingma",ok:!0}]},
+{n:"AnyGen",en:"ByteDance / AnyGen",t:"字节AI协同编辑器——与AI深度协同编辑润色，观猹评分6.5",f:"字节跳动AI团队",y:"2025",s:"大厂产品（字节跳动）",inv:"母公司字节跳动",d:"定位AI协同编辑——不只是AI代写，而是人与AI的深度协同。打磨出能从容分享的高品质成果。",url:"bytedance.com",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/any-gen",ok:!0}]},
+]},
+{name:'AI音乐与音频',dot:'#b8860b',items:[
+{n:"歌歌AI",en:"GegeAI",t:"AI音乐创作——输入歌词或风格，AI自动生成完整歌曲",f:"前网易云音乐/腾讯音乐技术团队",y:"2023",s:"天使轮",inv:"未公开",d:"面向音乐爱好者和短视频创作者的AI歌曲生成工具。支持作曲、编曲、AI演唱全流程。",url:"gegeai.com",ok:!1,lk:[{t:"官网",u:"https://gegeai.com",ok:!1}]},
+{n:"OhYesAI",en:"OhYesAI",t:"AI MV创作智能体——「让每一个声音都找到属于它的画面」",f:"国研能汇(北京)技术有限公司",y:"2024",s:"早期",inv:"未公开",d:"AI MV创作平台——输入音乐自动生成MV画面。代表了AI音乐可视化这个新兴细分方向。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/oh-yes",ok:!0}]},
+{n:"天谱乐AI吉他",en:"TemPolor AI Guitar",t:"全球首款生成式AI吉他——会哼就会弹，趣丸科技出品",f:"趣丸科技团队",y:"2025",s:"早期",inv:"未公开",d:"趣丸科技出品的AI硬件+软件融合产品。将AI音乐生成嵌入实体乐器——「会哼就会弹」降低创作门槛。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/tempolorguitar",ok:!0}]},
+]},
+{name:'AI翻译与本地化',dot:'#0ea5e9',items:[
+{n:"沉浸式翻译",en:"Immersive Translate / Funstory.ai",t:"网页+文档+视频字幕AI双语对照翻译——观猹评分6.9",f:"Funstory.ai团队",y:"2023",s:"早期",inv:"未公开",d:"国内最受欢迎的AI翻译浏览器插件之一。双语对照显示，支持网页、PDF、视频字幕等场景。代表了AI翻译从「替换原文」到「增强阅读」的体验升级。",url:"immersivetranslate.com",ok:!0,lk:[{t:"官网",u:"https://immersivetranslate.com",ok:!0}]},
+]},
+{name:'AI教育',dot:'#0ea5e9',items:[
+{n:"学而思AI / 九章",en:"TAL / Xueersi MathGPT",t:"好未来旗下AI教育大模型——K12数学辅导国内布局最深",f:"好未来AI团队",y:"2023",s:"大厂产品（好未来·NYSE:TAL）",inv:"母公司好未来",d:"学而思推出的MathGPT专注数学辅导。解题步骤讲解、自适应学习路径和智能题库。K12学科AI辅导布局最深。",url:"xueersi.com",ok:!0,lk:[{t:"学而思",u:"https://www.xueersi.com",ok:!0}]},
+{n:"Pingo AI",en:"Pingo AI",t:"24小时在线的AI外教——真实场景对话中练就自信表达",f:"Pingo AI团队",y:"2025",s:"早期",inv:"未公开",d:"AI语言学习——主打与AI外教进行实战对话练习。告别死记硬背，在真实场景中提升语言能力。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/pingoai",ok:!0}]},
+]},
+{name:'AI短剧与互动叙事',dot:'#c0392b',items:[
+{n:"Hogee",en:"Hogee",t:"AI短剧创作工作台——2024-25年最火的AI内容新品类",f:"Hogee团队",y:"2025",s:"早期",inv:"未公开",d:"AI短剧是2024-2025年最火的AI内容新品类。Hogee定位AI短剧创作工作台——从剧本到成片的完整工具链。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/hogee",ok:!0}]},
+{n:"Funloom",en:"Funloom",t:"支持二次创作的文字类历史抉择与角色扮演游戏平台",f:"磨刀刻石团队",y:"2025",s:"早期",inv:"未公开",d:"AI驱动的互动叙事平台——融合历史题材+角色扮演+二次创作。代表了AI互动叙事在游戏化方向的探索。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/funloom",ok:!0}]},
+]},
+{name:'AI电商与营销内容',dot:'#c0392b',items:[
+{n:"极睿科技",en:"Jirui Technology",t:"AI赋能时尚电商——智能商品图优化、搭配推荐、内容自动化",f:"刘轶柯（CEO，连续创业者）",y:"2017",s:"A轮",inv:"阿里巴巴、联想创投",d:"专注时尚电商的AI内容处理。AI商品图优化、智能搭配推荐、多平台商品内容一键分发。",url:"jirui.ai",ok:!1,lk:[{t:"官网",u:"https://www.jirui.ai",ok:!1}]},
+{n:"特看科技",en:"Topcan Technology",t:"AI电商短视频——输入商品链接自动生成带货素材",f:"吴江照（CEO，前阿里）",y:"2021",s:"天使轮/A轮",inv:"高瓴创投、源码资本等",d:"专注电商卖家——输入商品链接自动生成带货短视频。服务大量淘宝/抖音商家。",url:"topcan.ai",ok:!1,lk:[{t:"官网",u:"https://topcan.ai",ok:!1}]},
+{n:"疯火轮AI",en:"Madfire AI",t:"营销人的AI工作台——覆盖文案+素材+投放全链路",f:"疯火轮AI团队",y:"2024",s:"早期",inv:"未公开",d:"面向市场营销人员的AI工具集——覆盖文案生成、素材制作、投放优化等营销全链路。观猹热门产品。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/madfire",ok:!0}]},
+{n:"JustAI 营销码",en:"JustAI",t:"让每一个店铺老板都能轻松搞定线上营销——AI图文+视频一站式生成",f:"JustAI团队",y:"2024",s:"早期",inv:"未公开",d:"面向小微商家——一键生成营销图文和短视频。降低了中小商家使用AI做内容营销的门槛。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/just-ai",ok:!0}]},
+]},
+{name:'AI Agent与效率工具',dot:'#4f46e5',items:[
+{n:"扣子3.0",en:"ByteDance / Coze 3.0",t:"字节AI职场伙伴——观猹评分8.6/137猹评",f:"字节跳动AI团队",y:"2025",s:"大厂产品（字节跳动）",inv:"母公司字节跳动",d:"字节出品的AI Agent平台。用户可以搭建自己的AI Bot来完成工作任务。观猹评分极高（8.6），代表Agent产品化主流方向。",url:"coze.cn",ok:!0,lk:[{t:"扣子",u:"https://www.coze.cn",ok:!0}]},
+{n:"Floatboat",en:"Floatboat",t:"ALL-IN-ONE的Agent工作空间——观猹评分3.3",f:"FloatboatAI团队",y:"2025",s:"早期",inv:"未公开",d:"Agent原生的办公产品——让Agent帮你完成实际工作。代表了Agent办公这一新兴品类。",url:"floatboat.ai",ok:!0,lk:[{t:"Floatboat",u:"https://floatboat.ai",ok:!0}]},
+{n:"vibeknow",en:"vibeknow",t:"全球首个AI知识视频创作平台——向量方程科技出品",f:"北京向量方程科技团队",y:"2024",s:"早期",inv:"未公开",d:"将知识管理+视频创作结合——用AI将知识自动转化为视频内容。在知识传播和内容营销场景有独特价值。",url:"watcha.cn",ok:!0,lk:[{t:"观猹",u:"https://watcha.cn/products/vibeknow",ok:!0}]},
+]},
+]}];
+
+function countAll(){let n=0;layers.forEach(l=>l.tracks.forEach(t=>n+=t.items.length));return n}
+function countLayer(i){let n=0;layers[i].tracks.forEach(t=>n+=t.items.length);return n}
+
+function renderAll(){
+  let m='',tc='';let g=0;
+  layers.forEach((l,li)=>{
+    tc+=`<a href="#layer-${l.id}">${l.badge} ${l.name} (${countLayer(li)})</a>`;
+    if(li===0) tc+='<span class="sep"></span>';
+    m+=`<div id="layer-${l.id}" class="${l.cls}"><div class="layer-header"><div class="layer-badge">${l.badge}</div><h2>${l.name} <span style="font-weight:400;font-size:.78rem;color:var(--text3)">${l.en}</span></h2><div class="layer-desc">${l.desc}</div></div>`;
+    l.tracks.forEach(t=>{
+      m+=`<div class="sub-track"><div class="sub-name"><span class="dot" style="background:${t.dot}"></span>${t.name} · ${t.items.length} 个项目</div><div class="grid">`;
+      t.items.forEach((p,i)=>{
+        let id='p'+g;
+        let ic=p.ok?'🟢':'🔴';
+        m+=`<div class="card reveal" style="animation-delay:${(g%12)*0.03}s" onclick="openModal('${id}')"><div class="card-top"><div class="card-name">${p.n}</div><span class="card-url ${p.ok?'url-ok':'url-bad'}">${ic}</span></div><div class="card-en">${p.en}</div><div class="card-tagline">${p.t}</div><div class="card-footer"><span>👤 ${p.f.split('（')[0].split('·')[0].trim()}</span><span class="card-stage">${p.s}</span></div></div>`;
+        if(!window._pd) window._pd={};
+        window._pd[id]=p;
+        g++;
+      });
+      m+=`</div></div>`;
+    });
+    m+=`</div>`;
+  });
+  document.getElementById('toc').innerHTML=tc;
+  document.getElementById('main').innerHTML=m;
+  document.getElementById('totalCount').textContent=countAll();
+}
+
+function openModal(id){
+  let p=window._pd[id];if(!p)return;
+  let b=document.getElementById('modalBody');
+  b.innerHTML=`<button class="modal-close" onclick="closeModal()">✕</button><h2>${p.n}</h2><div class="en">${p.en}</div><div class="modal-section"><h3>一句话介绍</h3><p>${p.t}</p></div><div class="modal-section"><h3>项目详情</h3><p>${p.d}</p></div><div class="modal-section"><h3>团队与融资</h3><ul><li><strong>创始人：</strong>${p.f}</li><li><strong>成立时间：</strong>${p.y}年</li><li><strong>融资阶段：</strong>${p.s}</li><li><strong>投资方：</strong>${p.inv}</li><li><strong>官网可达性：</strong>${p.ok?'✅ 已验证可访问':'⚠️ 当前网络下不可达'}</li></ul></div>${p.lk?`<div class="modal-section"><h3>相关链接</h3><div class="modal-links">${p.lk.map(l=>`<a href="${l.u}" target="_blank" class="${l.ok?'':'bad'}">${l.ok?'🔗':'⚠️'} ${l.t}</a>`).join('')}</div></div>`:''}`;
+  document.getElementById('overlay').classList.add('active');document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('overlay').classList.remove('active');document.body.style.overflow='';}
+document.getElementById('overlay').addEventListener('click',function(e){if(e.target===this)closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+renderAll();
+</script></body></html>
